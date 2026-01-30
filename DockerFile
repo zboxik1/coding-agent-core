@@ -1,0 +1,14 @@
+FROM python:3.11-slim
+
+# Рабочая папка внутри контейнера
+WORKDIR /app
+
+# Копируем библиотеки и устанавливаем
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Копируем код бота
+COPY main.py .
+
+# Запускаем сервер
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
