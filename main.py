@@ -3,7 +3,8 @@ import re
 from fastapi import FastAPI, Request
 from github import Github, Auth
 from groq import Groq
-
+from dotenv import load_dotenv
+load_dotenv()
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
@@ -157,3 +158,4 @@ async def handle_webhook(request: Request):
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000)
+
